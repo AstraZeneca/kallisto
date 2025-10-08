@@ -12,7 +12,7 @@ authors = ["Eike Caldeweyher <hello@eikecaldeweyher.de>", "Rocco Meli <rocco.mel
 [tool.poetry.dependencies]
 python = ">=3.10,<3.13"
 click = "^8.0.0"
-numpy = "^1.19.0"
+numpy = "^2.0"
 scipy = "^1.10.0"
 
 [tool.poetry.dev-dependencies]
