@@ -10,15 +10,22 @@ keywords = ["chemistry", "computational-chemistry", "quantum-chemistry", "machin
 authors = ["Eike Caldeweyher <hello@eikecaldeweyher.de>", "Rocco Meli <rocco.meli@biodtp.ox.ac.uk>", "Philipp Pracht <pracht@thch.uni-bonn.de>"]
 
 [tool.poetry.dependencies]
-python = ">=3.10,<3.13"
+python = ">=3.10,<3.15"
 click = "^8.0.0"
-numpy = "^1.19.0"
-scipy = "^1.10.0"
+numpy = [
+	{ version = "^1.26.4", python = ">=3.10,<3.12" },
+	{ version = "^2.5.3", python = ">=3.12,<3.15" }
+]
+scipy = [
+	{ version = "^1.11.4", python = ">=3.10,<3.12" },
+	{ version = "^1.18.1", python = ">=3.12,<3.15" }
+]
 
-[tool.poetry.dev-dependencies]
-pytest = "^5.2"
-pytest-cov = {version = "^2.10.0", extras = ["toml"]}
-coverage = {version = "^5.2", extras = ["toml"]}
+[tool.poetry.group.dev.dependencies]
+nox = "^2025.10.16"
+pytest = "^8.3"
+pytest-cov = {version = "^5.0.0", extras = ["toml"]}
+coverage = {version = "^7.6", extras = ["toml"]}
 black = "^22.1.0"
 flake8 = "^3.8.3"
 flake8-bandit = "^3.0.0"
@@ -28,7 +35,9 @@ flake8-import-order = "^0.18.1"
 safety = "^1.9.0"
 pytype = {version = "^2020.6.26", python = "3.7"}
 codecov = "^2.1.8"
-typed-ast = "^1.5.4"
+pre-commit = "^4.3.0"
+pre-commit-hooks = "^6.0.0"
+reorder-python-imports = "^3.16.0"
 
 [tool.coverage.paths]
 source = ["src", "*/site-packages"]
@@ -44,5 +53,5 @@ show_missing = true
 kallisto = "kallisto.console:cli"
 
 [build-system]
-requires = ["poetry>=0.12"]
-build-backend = "poetry.masonry.api"
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"

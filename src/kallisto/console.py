@@ -20,7 +20,7 @@ class Config(object):
 pass_config = click.make_pass_decorator(Config, ensure=True)
 
 
-@click.group(chain=True)
+@click.group(chain=True, invoke_without_command=True)
 @click.option("--silent", is_flag=True)
 @click.option("--shift", default=0, type=int, required=False)
 @pass_config
@@ -36,6 +36,11 @@ def cli(config, silent: bool, shift: int):
 
     config.shift = shift
     config.silent = silent
+
+    # Keep legacy behavior: running `kallisto` without a subcommand prints help.
+    ctx = click.get_current_context()
+    if ctx.invoked_subcommand is None:
+        click.echo(ctx.get_help())
 
 
 @cli.command("cns")
