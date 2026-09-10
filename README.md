@@ -33,10 +33,9 @@ Furthermore, several modelling tools are implemented, e.g., to calculate root-me
 ## Main dependencies
 
 ```bash
-click 7.1.2 Composable command line interface toolkit
-numpy 1.20.1 NumPy is the fundamental package for array computing with Python.
-scipy 1.6.0 SciPy: Scientific Library for Python
-└── numpy >=1.16.5
+click 8.x Composable command line interface toolkit
+numpy 1.26.x (Python 3.10-3.11) / 2.5.x (Python 3.12-3.14)
+scipy 1.11.x (Python 3.10-3.11) / 1.18.x (Python 3.12-3.14)
 ```
 
 For a list of all dependencies have a look at the pyproject.toml file.
@@ -55,13 +54,13 @@ Requirements to install `kallisto`from sources:
 
 - [poetry](https://python-poetry.org/docs/#installation)
 - [pyenv](https://github.com/pyenv/pyenv#installation) or [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html)
-- python >=3.7
+- python >=3.10,<3.15
 
-First check that `poetry` is running correctly (v1.0.10 at the time of writing)
+First check that `poetry` is running correctly
 
 ```bash
 > poetry --version
-Poetry version 1.0.10
+Poetry (version 2.x)
 ```
 
 Create a virtual environment (via `pyenv` or `conda`) and activate it. Afterwards, clone the `kallisto` project from GitHub and install it using `poetry`
@@ -74,11 +73,11 @@ Create a virtual environment (via `pyenv` or `conda`) and activate it. Afterward
 
 ## Testing suite
 
-The `kallisto` project uses [nox](https://nox.thea.codes/en/stable/tutorial.html#installation) as an automated unit test suite, which is therefore an additional dependency.
+The `kallisto` project uses [nox](https://nox.thea.codes/en/stable/tutorial.html#installation) for multi-version testing and coverage.
 
 ### Default nox session
 
-The default session includes: linting (lint), type checks (mypy, pytype), and unit tests (tests).
+The default `nox` run executes the `tests` and `coverage` sessions for Python 3.10-3.14.
 
 ```bash
 > nox
@@ -90,62 +89,30 @@ When everything runs smoothly through, you are ready to go! After one successful
 > nox -r
 ```
 
-Different unit test sessions are implemented (check the noxfile.py). They can be called separately via the run session `-rs` flag.
+Different sessions can be called explicitly with `-s`.
 
 ### Tests
 
 Run all unit tests that are defined in the /tests directory.
 
 ```bash
-> nox -rs tests
-```
-
-### Lint
-
-`kallisto` uses the [flake8](https://flake8.pycqa.org/en/latest/) linter (check the .flake8 config file).
-
-```bash
-> nox -rs lint
-```
-
-### Black
-
-`kallisto` uses the [black](https://github.com/psf/black) code formatter.
-
-```bash
-> nox -rs black
-```
-
-### Safety
-
-`kallisto` checks the security of dependencies via [safety](https://pyup.io/safety/).
-
-```bash
-> nox -rs safety
-```
-
-### Mypy
-
-`kallisto` checks for static types via [mypy](https://github.com/python/mypy) (check the mypy.ini config file).
-
-```bash
-> nox -rs mypy
-```
-
-### Pytype
-
-`kallisto` furthermore uses [pytype](https://github.com/google/pytype) for type checks.
-
-```bash
-> nox -rs pytype
+> nox -s tests
 ```
 
 ### Coverage
 
-Unit test [coverage](https://coverage.readthedocs.io/en/coverage-5.4/) can be checked as well.
+Unit test [coverage](https://coverage.readthedocs.io/) can be checked as well.
 
 ```bash
-> nox -rs coverage
+> nox -s coverage
+```
+
+### Pre-commit hooks
+
+Run pre-commit checks locally:
+
+```bash
+> nox -s pre-commit
 ```
 
 ## Reference
