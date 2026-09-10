@@ -10,7 +10,7 @@ nox.options.sessions = "tests", "coverage"
 locations = "src", "tests", "noxfile.py"
 
 
-python_versions = ["3.10", "3.11"]
+python_versions = ["3.10", "3.11", "3.12", "3.13", "3.14"]
 
 
 def activate_virtualenv_in_precommit_hooks(session: Session) -> None:
