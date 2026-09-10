@@ -5,13 +5,15 @@ jobs:
   coverage:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-python@v1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: ["3.10", "3.11"]
+          python-version: "3.14"
           architecture: x64
-      - run: pip install nox==2019.11.9
-      - run: pip install poetry==1.0.5
-      - run: nox --sessions tests-3.8 coverage
-        env:
-          CODECOV_TOKEN: ${{secrets.CODECOV_TOKEN}}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install "nox>=2025.10.16"
+      - run: nox -s tests-3.10 tests-3.11 tests-3.12 tests-3.13 tests-3.14 coverage-3.14
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
