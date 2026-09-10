@@ -85,7 +85,7 @@ class Molecule(object):
         if dtype is not None:
             a = np.array(a, dtype, order="C")
             if len(a) == 0 and shape is not None:
-                a.shape = (-1,) + shape
+                a = a.reshape((-1,) + shape)
         else:
             if isinstance(a, np.ndarray):
                 if not a.flags["C_CONTIGUOUS"]:
